@@ -618,7 +618,8 @@ export function Header() {
             </Button>
           </div>
           <p className="text-[0.625rem] text-[#5C5850] text-center font-sans">
-            Phone: {STUDIO_CONFIG.phoneDisplay} &bull; {STUDIO_CONFIG.contactEmail}
+            Phone: {STUDIO_CONFIG.phoneDisplay}
+            {STUDIO_CONFIG.contactEmail && <> &bull; {STUDIO_CONFIG.contactEmail}</>}
           </p>
         </div>
       </div>

@@ -11,6 +11,7 @@ import { ReviewSubmissionModal } from "@/components/business/ReviewSubmissionMod
 import { Star, Quote, MapPin, MessageSquarePlus, ArrowRight } from "lucide-react";
 
 export function TestimonialsSection() {
+  const reviewsEnabled = process.env.NODE_ENV !== "production";
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
   return (
@@ -32,13 +33,15 @@ export function TestimonialsSection() {
             <p className="text-xs sm:text-sm text-charcoal-muted max-w-sm leading-relaxed font-sans">
               The greatest honor is being welcomed into a family&apos;s sacred rituals, preserving memories that outlive us all.
             </p>
-            <button
-              onClick={() => setIsReviewModalOpen(true)}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-cream-paper hover:bg-cream border border-earth/25 hover:border-forest text-xs font-mono uppercase tracking-wider text-forest font-semibold rounded-xs transition-colors shrink-0 cursor-pointer shadow-xs"
-            >
-              <MessageSquarePlus size={14} />
-              <span>Leave a Review</span>
-            </button>
+            {reviewsEnabled && (
+              <button
+                onClick={() => setIsReviewModalOpen(true)}
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-cream-paper hover:bg-cream border border-earth/25 hover:border-forest text-xs font-mono uppercase tracking-wider text-forest font-semibold rounded-xs transition-colors shrink-0 cursor-pointer shadow-xs"
+              >
+                <MessageSquarePlus size={14} />
+                <span>Leave a Review</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -108,10 +111,12 @@ export function TestimonialsSection() {
       </Container>
 
       {/* Review Submission Modal */}
-      <ReviewSubmissionModal
-        isOpen={isReviewModalOpen}
-        onClose={() => setIsReviewModalOpen(false)}
-      />
+      {reviewsEnabled && (
+        <ReviewSubmissionModal
+          isOpen={isReviewModalOpen}
+          onClose={() => setIsReviewModalOpen(false)}
+        />
+      )}
     </section>
   );
 }

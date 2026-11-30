@@ -4,6 +4,7 @@ import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { STUDIO_CONFIG } from "@/lib/constants";
+import { SITE_URL } from "@/lib/site-url";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rajusphotography.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${STUDIO_CONFIG.name} — ${STUDIO_CONFIG.tagline}`,
     template: `%s | ${STUDIO_CONFIG.name}`,
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     "Wildlife Photography South India",
     "Handcrafted Canvera Album Design",
   ],
-  authors: [{ name: "Raju", url: "https://rajusphotography.com" }],
+  authors: [{ name: "Raju", url: SITE_URL }],
   creator: "Raju",
   publisher: STUDIO_CONFIG.name,
   alternates: {
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://rajusphotography.com",
+    url: SITE_URL,
     siteName: STUDIO_CONFIG.name,
     title: `${STUDIO_CONFIG.name} — ${STUDIO_CONFIG.tagline}`,
     description: STUDIO_CONFIG.shortDescription,
@@ -97,13 +98,13 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "PhotographyBusiness",
-    "@id": "https://rajusphotography.com/#business",
+    "@id": `${SITE_URL}/#business`,
     name: STUDIO_CONFIG.name,
     description: STUDIO_CONFIG.shortDescription,
     image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
-    url: "https://rajusphotography.com",
+    url: SITE_URL,
     telephone: STUDIO_CONFIG.phone,
-    email: STUDIO_CONFIG.contactEmail,
+    ...(STUDIO_CONFIG.contactEmail ? { email: STUDIO_CONFIG.contactEmail } : {}),
     priceRange: "₹₹ (₹20,000 - ₹1,65,000 INR)",
     currenciesAccepted: "INR",
     paymentAccepted: "UPI, Net Banking, Cash, Bank Transfer",

@@ -52,9 +52,6 @@ export function TeamSection() {
                     <span className="font-sans text-[0.625rem] tracking-wider uppercase bg-black/60 px-2 py-0.5 backdrop-blur-xs">
                       {member.yearsOfExperience} Yrs Craft
                     </span>
-                    <span className="text-[0.625rem] text-sand-light">
-                      [REPLACE_WITH_REAL_TEAM_MEMBER]
-                    </span>
                   </div>
                 </div>
 

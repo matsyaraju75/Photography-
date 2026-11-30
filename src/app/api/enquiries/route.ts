@@ -177,8 +177,15 @@ export async function POST(request: Request) {
         });
         return NextResponse.json({ success: true, enquiry: saved }, { status: 201 });
       } catch (dbErr) {
-        console.warn("DB save failed, falling back to in-memory store:", dbErr);
+        console.error("DB save failed:", dbErr);
       }
+    }
+
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { success: false, error: "Enquiries are temporarily unavailable. Please contact us via WhatsApp." },
+        { status: 503 }
+      );
     }
 
     fallbackEnquiries.unshift(newEnquiry);

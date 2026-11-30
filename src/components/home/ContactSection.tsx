@@ -8,7 +8,18 @@ import { TextReveal } from "@/components/ui/TextReveal";
 import { STUDIO_CONFIG } from "@/lib/constants";
 import { Send, CheckCircle2, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
 
+const serviceLabels: Record<string, string> = {
+  weddings: "Wedding / Marriage Photography",
+  "love-stories": "Pre-Wedding / Love Story",
+  celebrations: "Birthday Photography",
+  family: "Naming Ceremony Photography",
+  nature: "Nature & Landscape Assignment",
+  wildlife: "Wildlife Photography",
+  other: "Other Inquiry",
+};
+
 export function ContactSection() {
+  const isProduction = process.env.NODE_ENV === "production";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,6 +38,28 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (isProduction) {
+      const details = [
+        "Hello Raju! I would like to enquire about a photography session.",
+        `Name: ${formData.name.trim()}`,
+        `Email: ${formData.email.trim()}`,
+        `Phone / WhatsApp: ${formData.phone.trim()}`,
+        `Photography type: ${serviceLabels[formData.serviceType] || formData.serviceType}`,
+        `Event date: ${formData.eventDate || "To be confirmed"}`,
+        `Event location: ${formData.location.trim() || "To be confirmed"}`,
+        `Estimated guests: ${formData.guestCount || "Not specified"}`,
+        `Cinematography / video: ${formData.includeVideo ? "Yes" : "No"}`,
+        `Photo album: ${formData.includeAlbum ? "Yes" : "No"}`,
+        `Message: ${formData.message.trim()}`,
+      ].join("\n");
+
+      window.location.assign(
+        `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(details)}`
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -44,8 +77,7 @@ export function ContactSection() {
       }
     } catch (err) {
       console.error("Submission failed:", err);
-      // Fallback state so client isn't stranded
-      setIsSubmitted(true);
+      alert("Submission failed. Please use WhatsApp or try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -75,7 +107,9 @@ export function ContactSection() {
             />
           </div>
           <p className="text-xs sm:text-sm text-charcoal-muted max-w-md mt-4 md:mt-0 leading-relaxed font-sans">
-            Tell me about your celebration, date, and location. I will get back to you personally within 24 hours.
+            {isProduction
+              ? "Tell me about your celebration, date, and location. Your details will open in WhatsApp for you to send."
+              : "Tell me about your celebration, date, and location. I will get back to you personally within 24 hours."}
           </p>
         </div>
 
@@ -109,15 +143,17 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-3 p-4 bg-cream border border-earth/20 shadow-xs">
-                  <Mail size={16} className="text-forest shrink-0 mt-0.5" />
-                  <div>
-                    <span className="block font-semibold text-charcoal mb-0.5">Email</span>
-                    <a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="text-forest hover:underline">
-                      {STUDIO_CONFIG.contactEmail}
-                    </a>
+                {STUDIO_CONFIG.contactEmail && (
+                  <div className="flex items-start space-x-3 p-4 bg-cream border border-earth/20 shadow-xs">
+                    <Mail size={16} className="text-forest shrink-0 mt-0.5" />
+                    <div>
+                      <span className="block font-semibold text-charcoal mb-0.5">Email</span>
+                      <a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="text-forest hover:underline">
+                        {STUDIO_CONFIG.contactEmail}
+                      </a>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
 
@@ -326,11 +362,16 @@ export function ContactSection() {
                     "Sending Message..."
                   ) : (
                     <span className="flex items-center justify-center space-x-2">
-                      <span>Send Enquiry to Raju</span>
+                      <span>{isProduction ? "Continue to WhatsApp" : "Send Enquiry to Raju"}</span>
                       <Send size={14} className="ml-1" />
                     </span>
                   )}
                 </Button>
+                {isProduction && (
+                  <p className="text-xs text-charcoal-muted text-center">
+                    WhatsApp will open with your details ready. Tap Send there to deliver your enquiry.
+                  </p>
+                )}
               </form>
             )}
           </div>

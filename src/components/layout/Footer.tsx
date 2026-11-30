@@ -112,12 +112,14 @@ export function Footer() {
                     {STUDIO_CONFIG.phoneDisplay}
                   </a>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Mail size={14} className="text-[#2F4A3A] shrink-0" />
-                  <a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="hover:text-[#2F4A3A]">
-                    {STUDIO_CONFIG.contactEmail}
-                  </a>
-                </div>
+                {STUDIO_CONFIG.contactEmail && (
+                  <div className="flex items-center space-x-2">
+                    <Mail size={14} className="text-[#2F4A3A] shrink-0" />
+                    <a href={`mailto:${STUDIO_CONFIG.contactEmail}`} className="hover:text-[#2F4A3A]">
+                      {STUDIO_CONFIG.contactEmail}
+                    </a>
+                  </div>
+                )}
                 <div className="pt-2">
                   <a
                     href={`https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(

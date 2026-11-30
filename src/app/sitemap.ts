@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 import { CATEGORIES, FEATURED_STORIES, JOURNAL_POSTS } from "@/lib/constants";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://rajusphotography.com";
+  const baseUrl = SITE_URL;
 
   // Core static marketing and business routes
   const staticRoutes: MetadataRoute.Sitemap = [

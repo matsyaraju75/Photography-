@@ -22,12 +22,12 @@ export const STUDIO_CONFIG = {
     "Personal photography based in Alluri Sitharama Raju (ASR) District, capturing celebrations, love stories, weddings, family beginnings, nature and wildlife across South India.",
   location: "Alluri Sitharama Raju (ASR) District, Andhra Pradesh, India",
   address: "ASR District, Andhra Pradesh, India",
-  phone: "+91 94940 00000",
-  phoneDisplay: "+91 94940 00000",
-  whatsappNumber: "919494000000",
+  phone: "+91 9014115175",
+  phoneDisplay: "+91 90141 15175",
+  whatsappNumber: "919014115175",
   whatsappMessage:
     "Hello Raju! I visited your photography website and would love to inquire about availability for my upcoming event/shoot.",
-  contactEmail: "raju@rajuphotography.com",
+  contactEmail: "",
   social: {
     instagram: "https://instagram.com/rajusphotography",
     youtube: "https://youtube.com/@rajusphotography",
